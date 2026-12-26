@@ -31,7 +31,7 @@
     {
       "id": "outer-rectangle",
       "confidence": "confirmed_topology",
-      "description": "현관 벽과 화장실 외곽을 직선 연결한 직사각형. 기존 미확인 구역을 외곽에서 제외하지 않는다."
+      "description": "현관 벽과 화장실 외곽이 나란한 직사각형."
     },
     {
       "id": "entrance-alignment",
@@ -41,12 +41,12 @@
     {
       "id": "entry-sequence",
       "confidence": "confirmed_topology",
-      "description": "현관에서 방 방향으로 신발장→냉장고/전자레인지→화장실 문. 냉장고 종료 지점과 화장실 문 인접."
+      "description": "첨부 도면 기준 현관 오른쪽에 신발장과 냉장고가 좌우로 나란하며 둘 다 현관 외곽에 맞춘다. 화장실 문은 냉장고의 방 쪽 끝에 인접한다."
     },
     {
       "id": "sliding-door",
       "confidence": "confirmed_topology",
-      "description": "책상과 인덕션 끝이 만나는 주방/방 경계에서 미닫이문 시작; TV 벽은 그 오른편."
+      "description": "책상 오른쪽 끝에서 화장실 왼쪽 벽까지 유리 미닫이문. TV와 선반은 그 오른쪽 벽의 생활공간 쪽."
     },
     {
       "id": "utility",
@@ -116,18 +116,18 @@
     },
     {
       "id": "entry-kitchen",
-      "label": "현관·주방",
+      "label": "주방",
       "polygon": [
         [
           0,
           3100
         ],
         [
-          1800,
+          2400,
           3100
         ],
         [
-          1800,
+          2400,
           4800
         ],
         [
@@ -142,7 +142,7 @@
       "label": "화장실",
       "polygon": [
         [
-          1800,
+          2400,
           3100
         ],
         [
@@ -151,38 +151,37 @@
         ],
         [
           3400,
-          3950
+          4800
         ],
         [
-          1800,
-          3950
+          2400,
+          4800
         ]
       ],
       "confidence": "placeholder"
     },
     {
-      "id": "utility-behind-entry",
-      "label": "미확인 내부 경계 (외곽 포함)",
+      "id": "entrance-step",
+      "label": "현관",
       "polygon": [
         [
-          2400,
-          3950
+          600,
+          4200
         ],
         [
-          3400,
-          3950
+          1450,
+          4200
         ],
         [
-          3400,
+          1450,
           4800
         ],
         [
-          2400,
+          600,
           4800
         ]
       ],
-      "confidence": "unknown",
-      "accessible": false
+      "confidence": "placeholder"
     }
   ],
   "walls": [
@@ -287,30 +286,16 @@
     {
       "id": "bath-entry-side",
       "a": [
-        1800,
+        2400,
         3100
       ],
       "b": [
-        1800,
-        3950
+        2400,
+        4800
       ],
       "thicknessMm": 100,
       "kind": "internal",
       "confidence": "placeholder"
-    },
-    {
-      "id": "bath-unknown-side",
-      "a": [
-        1800,
-        3950
-      ],
-      "b": [
-        3400,
-        3950
-      ],
-      "thicknessMm": 100,
-      "kind": "unknown",
-      "confidence": "unknown"
     }
   ],
   "openings": [
@@ -339,13 +324,13 @@
     {
       "id": "main-sliding-door",
       "wallId": "living-partition",
-      "startMm": 50,
-      "endMm": 1800,
+      "startMm": 650,
+      "endMm": 2400,
       "type": "sliding",
       "bottomZ": 0,
       "heightMm": 2100,
       "confidence": "placeholder",
-      "notes": "실제 개구 폭 및 방향은 사진 참고. 시작은 좌측 책상/인덕션 단부 가까이."
+      "notes": "첨부 도면 기준 책상 오른쪽 끝부터 화장실 왼쪽 벽까지. 개구 치수 추정."
     },
     {
       "id": "utility-door",
@@ -361,24 +346,24 @@
     {
       "id": "entry-door",
       "wallId": "outer-entry",
-      "startMm": 1600,
-      "endMm": 2500,
+      "startMm": 1950,
+      "endMm": 2800,
       "type": "hinged",
       "bottomZ": 0,
       "heightMm": 2050,
       "confidence": "placeholder",
-      "notes": "벽의 시작점은 우측; x 환산 900–1800"
+      "notes": "현관 단차와 정렬. 벽 시작점이 우측이므로 x=600–1450. 문 열림 방향 미확인."
     },
     {
       "id": "bath-door",
       "wallId": "bath-entry-side",
-      "startMm": 100,
-      "endMm": 800,
+      "startMm": 400,
+      "endMm": 1100,
       "type": "hinged",
       "bottomZ": 0,
       "heightMm": 2000,
       "confidence": "placeholder",
-      "notes": "문은 냉장고 끝에 인접; 열림 방향과 내부 폭 실측 필요"
+      "notes": "화장실 왼쪽 벽. 냉장고의 방 쪽 끝과 개구 하단이 인접. 문 열림 방향 미확인."
     }
   ],
   "items": [
@@ -515,7 +500,7 @@
       "label": "벽걸이 TV/모니터",
       "kind": "wall-mounted",
       "position": {
-        "cx": 2460,
+        "cx": 2900,
         "cy": 3060,
         "z": 1050
       },
@@ -534,7 +519,7 @@
       "label": "TV 선반",
       "kind": "wall-mounted",
       "position": {
-        "cx": 2440,
+        "cx": 2900,
         "cy": 2990,
         "z": 950
       },
@@ -570,13 +555,13 @@
       "label": "신발장",
       "kind": "fixed",
       "position": {
-        "cx": 2100,
-        "cy": 4625,
+        "cx": 1625,
+        "cy": 4500,
         "z": 0
       },
       "dimensions": {
-        "w": 600,
-        "d": 350,
+        "w": 350,
+        "d": 600,
         "h": 2200
       },
       "rotationDeg": 0,
@@ -589,12 +574,12 @@
       "kind": "fixed",
       "position": {
         "cx": 2100,
-        "cy": 4200,
+        "cy": 4500,
         "z": 0
       },
       "dimensions": {
         "w": 600,
-        "d": 500,
+        "d": 600,
         "h": 1450
       },
       "rotationDeg": 0,
@@ -607,7 +592,7 @@
       "kind": "fixed",
       "position": {
         "cx": 2100,
-        "cy": 4200,
+        "cy": 4500,
         "z": 1550
       },
       "dimensions": {
@@ -624,16 +609,16 @@
       "label": "변기",
       "kind": "fixed",
       "position": {
-        "cx": 3100,
-        "cy": 3700,
+        "cx": 3075,
+        "cy": 4460,
         "z": 0
       },
       "dimensions": {
-        "w": 390,
-        "d": 650,
+        "w": 330,
+        "d": 430,
         "h": 780
       },
-      "rotationDeg": 90,
+      "rotationDeg": 0,
       "confidence": "placeholder",
       "notes": ""
     },
@@ -642,13 +627,13 @@
       "label": "세면대",
       "kind": "fixed",
       "position": {
-        "cx": 2500,
-        "cy": 3730,
+        "cx": 3160,
+        "cy": 3875,
         "z": 0
       },
       "dimensions": {
-        "w": 450,
-        "d": 450,
+        "w": 420,
+        "d": 350,
         "h": 850
       },
       "rotationDeg": 0,
@@ -673,6 +658,24 @@
       "confidence": "estimated",
       "notes": "배치 후보. 기본 배치에는 비활성화.",
       "enabled": false
+    },
+    {
+      "id": "shower",
+      "label": "샤워 위치",
+      "kind": "fixed",
+      "position": {
+        "cx": 2635,
+        "cy": 3250,
+        "z": 0
+      },
+      "dimensions": {
+        "w": 140,
+        "d": 140,
+        "h": 1
+      },
+      "rotationDeg": 0,
+      "confidence": "placeholder",
+      "notes": "첨부 도면의 샤워 위치 표시. 샤워 부스의 면적이나 높이는 미확인."
     }
   ],
   "keepouts": [
@@ -804,7 +807,7 @@
   "unresolved": [
     "전체 면적 종류와 실측 외곽 치수",
     "다용도실 정확 폭/깊이/개구",
-    "화장실 내부 폭 및 냉장고/신발장 뒤 실제 경계",
+    "화장실 내부 실측 치수와 문 열림 방향",
     "벽걸이 TV 모델 및 벽면 높이",
     "천장 높이 및 벽 두께",
     "현관문 개방 방향",

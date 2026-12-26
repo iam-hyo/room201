@@ -1,21 +1,23 @@
 # Room 201 — Codex 스타터 팩
-201호 전용 편집형 인테리어 모형을 만들기 위한 **명세/초기 데이터/개발 프롬프트**. 완성 앱이나 실측 도면은 아니다.
+201호 전용 인테리어 시뮬레이터입니다. 현재 2D 평면 편집을 지원합니다.
 
-## 시작 순서
-1. 이 ZIP을 빈 프로젝트 디렉터리에 압축 해제한다.
-2. 해당 폴더를 Codex IDE 또는 CLI에서 열고, prompts/01-bootstrap.md의 내용을 첫 요청으로 전달한다.
-3. Codex가 하위 app/을 생성하도록 한다. 직접 초기화할 경우 프로젝트 루트에서:
-   ```sh
-   npm create vite@latest app -- --template react-ts
-   cd app
-   npm install
-   npm install three @react-three/fiber @react-three/drei zustand zod
-   npm install -D @types/three vitest
-   npm run dev
-   ```
-   실행 전 Node/npm 및 React/Three.js 관련 peer dependency 호환성을 확인한다. 의존성 버전은 이 팩에서 잠그지 않았다. 코드 구현과 테스트 스크립트는 Codex가 추가해야 한다.
-4. data/room.seed.json은 원본 가설이다. 앱 소스에서 이 파일을 직접 import하거나 app/src/data/로 초기 복사할 수 있지만, 수정 가능한 실제 모델의 출처를 둘로 유지하지 않는다. 편집 중인 문서는 Zustand 하나로 보관하고 JSON import/export를 지원한다.
-5. 2D 구조를 먼저 검증 후 prompts/02-3d.md, prompts/03-layouts.md 순서대로 작업한다.
+## 실행
+
+Node.js 24에서 확인했습니다. 저장소 루트에서 실행하세요.
+
+```sh
+cd app
+npm ci
+npm run dev
+```
+
+가구를 드래그하거나 속성 패널에서 위치·치수·회전을 편집할 수 있습니다. 붙박이 및 벽걸이 가구는 기본으로 위치가 잠겨 있습니다. 배치 프리셋을 적용하면 위치와 회전이 바뀌며 편집한 가구 치수는 유지됩니다.
+
+변경 사항은 브라우저에 자동 저장됩니다. 다른 브라우저에 옮기거나 백업하려면 JSON 내보내기를 사용하세요. 도면은 원본 `data/room.seed.json`을 초기값으로 사용합니다.
+
+## 검증
+
+`app/`에서 `npm test`, `npm run lint`, `npm run build`를 실행하세요. 단계별 구현 범위는 [개발 계획](docs/PLAN.md)을 참고하세요.
 
 ## 파일
 - AGENTS.md: 지속 작업 규칙(자동 발견용)
